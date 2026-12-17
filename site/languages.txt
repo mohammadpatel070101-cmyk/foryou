@@ -1,0 +1,142 @@
+Bengali|আমি তোমাকে ভালোবাসি
+English|I love you
+Zulu|Ngiyakuthanda
+Hindi|मैं तुमसे प्यार करता हूँ
+French|Je t’aime
+Afrikaans|Ek is lief vir jou
+Xhosa|Ndiyakuthanda
+Southern Sotho|Kea u rata
+Tswana|Ke a go rata
+Northern Sotho|Ke a go rata
+Swati|Ngiyakutsandza
+Tsonga|Ndza ku randza
+Venda|Ndi a ni funa
+Southern Ndebele|Ngiyakuthanda
+Swahili|Nakupenda
+Shona|Ndinokuda
+Chichewa|Ndimakukonda
+Kinyarwanda|Ndagukunda
+Kirundi|Ndagukunda
+Luganda|Nkwagala
+Lingala|Nalingi yo
+Yoruba|Mo nífẹ̀ẹ́ rẹ
+Igbo|A hụrụ m gị n’anya
+Hausa|Ina son ki
+Somali|Waan ku jeclahay
+Amharic|እወድሻለሁ
+Oromo|Sin jaalladha
+Wolof|Dama la bëgg
+Malagasy|Tiako ianao
+Mauritian Creole|Mo kontan twa
+Portuguese|Eu te amo
+Spanish|Te amo
+Italian|Ti amo
+Romanian|Te iubesc
+Catalan|T’estimo
+Galician|Quérote
+Basque|Maite zaitut
+Occitan|T’aimi
+Corsican|Ti tengu caru
+Sicilian|Ti amu
+Latin|Te amo
+German|Ich liebe dich
+Dutch|Ik hou van jou
+Luxembourgish|Ech hunn dech gär
+West Frisian|Ik hâld fan dy
+Danish|Jeg elsker dig
+Swedish|Jag älskar dig
+Norwegian|Jeg elsker deg
+Icelandic|Ég elska þig
+Faroese|Eg elski teg
+Finnish|Rakastan sinua
+Estonian|Ma armastan sind
+Latvian|Es tevi mīlu
+Lithuanian|Aš tave myliu
+Welsh|Dw i’n dy garu di
+Irish|Tá grá agam duit
+Scottish Gaelic|Tha gaol agam ort
+Breton|Da garout a ran
+Cornish|My a’th kar
+Manx|Ta graih aym ort
+Polish|Kocham cię
+Ukrainian|Я тебе кохаю
+Russian|Я тебя люблю
+Belarusian|Я цябе кахаю
+Czech|Miluji tě
+Slovak|Ľúbim ťa
+Slovene|Ljubim te
+Croatian|Volim te
+Serbian|Волим те
+Bosnian|Volim te
+Macedonian|Те сакам
+Bulgarian|Обичам те
+Albanian|Të dua
+Greek|Σ’ αγαπώ
+Maltese|Inħobbok
+Hungarian|Szeretlek
+Turkish|Seni seviyorum
+Azerbaijani|Səni sevirəm
+Armenian|Ես քեզ սիրում եմ
+Georgian|მე შენ მიყვარხარ
+Arabic|أحبك
+Hebrew|אני אוהב אותך
+Yiddish|איך האָב דיך ליב
+Persian|دوستت دارم
+Kurdish (Kurmanji)|Ez ji te hez dikim
+Pashto|زه له تا سره مینه لرم
+Urdu|میں تم سے محبت کرتا ہوں
+Punjabi|ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ
+Gujarati|હું તને પ્રેમ કરું છું
+Marathi|मी तुझ्यावर प्रेम करतो
+Tamil|நான் உன்னை காதலிக்கிறேன்
+Telugu|నేను నిన్ను ప్రేమిస్తున్నాను
+Kannada|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ
+Malayalam|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു
+Odia|ମୁଁ ତୁମକୁ ଭଲ ପାଏ
+Assamese|মই তোমাক ভাল পাওঁ
+Nepali|म तिमीलाई माया गर्छु
+Sinhala|මම ඔයාට ආදරෙයි
+Sanskrit|अहं त्वां प्रेम करोमि
+Mandarin Chinese|我爱你
+Cantonese|我愛你
+Japanese|愛してる
+Korean|사랑해
+Mongolian|Би чамд хайртай
+Kazakh|Мен сені сүйемін
+Kyrgyz|Мен сени сүйөм
+Uzbek|Men seni sevaman
+Turkmen|Men seni söýýärin
+Tajik|Ман туро дӯст медорам
+Tatar|Мин сине яратам
+Uyghur|مەن سېنى سۆيىمەن
+Thai|ผมรักคุณ
+Lao|ຂ້ອຍຮັກເຈົ້າ
+Vietnamese|Anh yêu em
+Khmer|ខ្ញុំស្រឡាញ់អ្នក
+Burmese|မင်းကိုချစ်တယ်
+Indonesian|Aku cinta kamu
+Malay|Saya cinta padamu
+Javanese|Aku tresna karo kowe
+Sundanese|Abdi bogoh ka anjeun
+Tagalog|Mahal kita
+Cebuano|Gihigugma tika
+Ilocano|Ay-ayaten ka
+Hiligaynon|Palangga ta ka
+Māori|Aroha ana ahau ki a koe
+Hawaiian|Aloha au iā ʻoe
+Samoan|Ou te alofa ia te oe
+Tongan|ʻOku ou ʻofa atu
+Fijian|Au domoni iko
+Tahitian|Ua here au ia oe
+Tok Pisin|Mi laikim yu
+Haitian Creole|Mwen renmen ou
+Papiamento|Mi ta stima bo
+Guaraní|Rohayhu
+Quechua|Kuyayki
+Nahuatl|Nimitztlazohtla
+Navajo|Ayóó anííníshní
+Cherokee|ᎬᎨᏳᎢ
+Inuktitut|ᓇᒡᓕᒋᕙᒋᑦ
+Greenlandic|Asavakkit
+Esperanto|Mi amas vin
+Interlingua|Io te ama

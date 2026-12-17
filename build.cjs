@@ -1,0 +1,6 @@
+const fs=require('node:fs')
+fs.mkdirSync('public/admin',{recursive:true})
+for(const f of ['three.min.js','rose.js','story.js','night.webp','phone.js','roman.ttf','italic.ttf','THREE-LICENSE.txt','OFL.txt'])fs.copyFileSync('site/'+f,'public/'+f)
+fs.copyFileSync('PHONE-LICENSE.txt','public/PHONE-LICENSE.txt')
+fs.copyFileSync('site/admin.html','public/admin/index.html')
+fs.writeFileSync('public/index.html',fs.readFileSync('site/index.html','utf8').replace('src="settings.js"','src="/api/settings"'))

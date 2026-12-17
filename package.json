@@ -1,0 +1,6 @@
+{
+ "name":"moonlit-post","private":true,"version":"1.0.0",
+ "scripts":{"build":"node build.cjs","start":"node local.cjs"},
+ "engines":{"node":">=22"},
+ "dependencies":{"@netlify/blobs":"11.1.13"}
+}

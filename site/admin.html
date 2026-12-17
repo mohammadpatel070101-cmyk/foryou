@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Post · Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#30263e;background:#f8f5f4;font:15px/1.45 'Segoe UI',sans-serif}
+[hidden]{display:none!important}button,input,textarea,select{font:inherit;color:inherit}
+button,.file{cursor:pointer;border:1px solid #ddd5df;background:white;border-radius:24px;padding:10px 17px;font-weight:600;font-size:14px}
+button:hover,.file:hover{border-color:#b05572;background:#fff3f6}
+.primary{background:#522547;color:white;border-color:transparent}.primary:hover{background:#75345d}
+h1,h2,h3{font:normal 36px Georgia;margin:0 0 12px;letter-spacing:-.035em}h2{font-size:29px}
+p{color:#72657a;margin:0 0 20px}
+#gate{min-height:100svh;display:grid;align-items:center;background:linear-gradient(90deg,#21133b77,transparent),url(night.webp) 70% center/cover;padding:5vw 9vw}
+#login{background:#fffaf5f7;padding:clamp(22px,4vw,48px);width:min(100%,420px);border-radius:24px;box-shadow:0 18px 60px #180c3c44}
+#login button{width:100%;margin-top:20px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 0;min-width:0}
+input,textarea,select{margin-top:6px;background:white;border:1px solid #ddd5df;border-radius:10px;display:block;width:100%;padding:11px;font-weight:400;font-size:16px;outline-color:#a95078}
+textarea{resize:vertical;line-height:1.45}
+.logo{font:24px Georgia;letter-spacing:-.6px;color:#542543;display:flex;gap:9px;align-items:center}
+.logo b{font:30px Georgia;color:#b95073}
+#login .logo{margin-bottom:35px}
+header,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:16px 4vw;background:#fffdfb;border-bottom:1px solid #e7dfe4;justify-content:space-between;position:sticky;top:0;z-index:2}
+main{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr minmax(390px,43%);gap:4vw;padding:34px 4vw}
+article{min-width:0}
+details{border:1px solid #e5dfe3;border-radius:16px;padding:0 22px;margin:14px 0;background:white}
+details[open]{padding-bottom:24px}
+summary{cursor:pointer;padding:19px 0;font:23px Georgia;color:#492741}
+summary::marker{font-size:14px;color:#a64b6d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.wide{grid-column:1/-1}
+aside{position:sticky;top:98px;align-self:start;text-align:center}
+iframe{background:#201942;border:7px solid #352942;border-radius:32px;width:min(100%,390px);height:min(74vh,844px);box-shadow:0 16px 40px #3f284820}
+aside .actions{justify-content:center;margin-top:12px}
+#saveState,small{color:#78687b;font-size:13px;font-weight:400}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#331c38;color:white;border-radius:16px;padding:14px 22px;z-index:5;max-width:93vw}
+#notice:empty{display:none}
+#problem{color:#a42446;margin-top:10px}
+.file{margin:0}
+@media(max-width:890px){main{display:block}aside{position:static;margin-top:30px}header{position:static}.grid{display:block}iframe{height:78svh}#gate{padding:6vw}#login{margin:auto}}
+</style>
+<div id="gate" hidden><form id="login">
+<div class="logo"><b>♡</b> Moonlit Post</div>
+<h1 id="heading"></h1><p id="help"></p>
+<label>Username<input name="user" autocomplete="username" maxlength="80" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" minlength="1" maxlength="256" required></label>
+<div id="problem" role="alert"></div><button class="primary"></button>
+</form></div>
+<div id="studio" hidden>
+<header><div class="logo"><b>♡</b> Moonlit Post <small>STUDIO</small></div>
+<div class="actions"><a href="/" target="_blank" rel="noopener">View site ↗</a><span id="saveState">Saved</span><button id="save">Publish changes</button><button class="primary" id="download">Export website ↓</button><button id="exit">Sign out</button></div></header>
+<main><article>
+<h1>Your love story</h1><p>Use {to}, {from}, {origin}, {destination} and {distance} to fill in details automatically.</p>
+<div class="actions"><button id="fresh">New template</button><button id="backup">Save JSON</button><button id="world">Restore 142 languages</button><label class="file">Import JSON<input id="upload" type="file" accept=".json" hidden></label><button id="jump">Preview ↓</button></div>
+<form id="fields"></form>
+<small>Publishing updates the public site on the next reload. All story fields, photos and any WhatsApp number you add are public. Save JSON to keep a backup.</small>
+</article>
+<aside><iframe title="Phone preview" sandbox="allow-scripts" src="about:blank"></iframe>
+<div class="actions"><button id="refresh">Restart preview</button><button id="full">Full screen ↗</button></div></aside>
+</main></div>
+<div id="notice" role="status"></div>
+<datalist id="zones"></datalist>
+<script src="/phone.js"></script><script>
+const $=s=>document.querySelector(s)
+let state,dirty=false,timer,delay,version=0
+function tell(text){clearTimeout(timer);$('#notice').textContent=text;timer=setTimeout(()=>$('#notice').textContent='',5000)}
+async function api(path,body){
+ const res=await fetch('/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(res.status===429)throw Error('Please wait a minute before trying again.')
+ if(!res.ok)throw Error((await res.json()).error)
+ return path==='export'?res.text():res.json()
+}
+function action(id,fn){$(id).onclick=async()=>{try{await fn()}catch(e){tell(e.message)}}}
+async function load(){
+ state=await api('state')
+ if(!state.active){
+ $('#gate').hidden=false
+ $('#heading').textContent='Welcome back'
+ $('#help').textContent='Sign in to update your live website.'
+ $('#login button').textContent='Sign in'
+ return
+ }
+ $('#studio').hidden=false
+ buildFields();fill(state.data);await preview()
+}
+$('#login').onsubmit=async e=>{
+ e.preventDefault()
+ const {user,password}=Object.fromEntries(new FormData(e.target))
+ try{
+ await api('login',{user,password});location.reload()
+ }catch(e){$('#problem').textContent=e.message}
+}
+const groups=[
+ ['The couple & distance','Leave either time zone empty to hide its clock. Enter distance with units, for example 8,560 km.',[
+ ['to','Recipient'],['from','Sender'],['origin','From'],['destination','To'],['zoneA','Sender time zone'],['zoneB','Recipient time zone'],['distance','Distance (optional)']]],
+ ['Opening scene','',[['brand','Post name'],['label','Delivery label'],['prefix','Title before the name'],['open','Open button'],['intro','Opening message',3]]],
+ ['The 3D rose','Use one phrase per line, optionally prefixed with a language and | as in English|I love you. The first five appear in close-up. Up to 256 lines. The rose alternates them across 22,186 inscriptions. Fonts depend on the viewing device.',[
+ ['phrases','Rose messages',4],['seconds','Duration in seconds (8–120)'],['caption','Text after the counter'],['read','Letter button']]],
+ ['Personal letter','Leave a blank line between paragraphs.',[['greeting','Greeting'],['signature','Signature'],['letter','Letter',10],['next','Next button']]],
+ ['Question & replies','The second line of the question is highlighted. Leave the translation blank if you don’t need it.',[
+ ['question','Question',2],['translation','Second language',2],
+ ...['Yes','More time','No'].flatMap((name,i)=>[['choice'+i,name+' button'],['thanks'+i,name+' response',2],['reply'+i,name+' WhatsApp draft',2]])]],['WhatsApp destination','Choose a country and enter your number, or paste a full international number starting with +. Leave it empty to let the recipient choose a chat.',[]]
+]
+async function chooseImage(input){
+ const file=input.files[0];if(!file)return
+ input.value=''
+ if(file.size>2097152||!['image/jpeg','image/webp','image/png'].includes(file.type))return tell('Choose a JPG, PNG or WebP up to 2 MB.')
+ const reader=new FileReader()
+ reader.onload=()=>{document.querySelector('[name=background]').value=reader.result;imageState();edit()}
+ reader.readAsDataURL(file)
+}
+function imageState(){
+ $('#imageState').textContent=$('[name=background]').value?'Custom background':'Original illustration'
+}
+function buildFields(){
+ for(const z of ['UTC',...Intl.supportedValuesOf('timeZone'),'Asia/Kolkata'])$('#zones').append(new Option(z,z))
+ for(const [title,note,items] of groups){
+ const d=document.createElement('details');d.open=title===groups[0][0]
+ d.innerHTML='<summary>'+title+'</summary><small>'+note+'</small><div class="grid"></div>'
+ for(const [key,label,rows] of items){
+ const l=document.createElement('label');l.textContent=label
+ const el=document.createElement(rows?'textarea':'input')
+ if(rows){l.className='wide';el.rows=rows}
+ el.name=key;el.dir='auto'
+ if(key.startsWith('zone'))el.setAttribute('list','zones')
+ if(key==='seconds'){el.type='number';el.min=8;el.max=120}
+ el.maxLength=key==='letter'?8000:key==='phrases'?21000:500
+ l.append(el);d.lastChild.append(l)
+ }
+ if(title==='Opening scene'){
+ const box=document.createElement('div')
+ box.innerHTML='<input type="hidden" name="background"><p id="imageState" style="margin:18px 0 10px"></p><div class="actions"><label class="file">Upload background<input hidden type="file" accept="image/jpeg,image/png,image/webp" onchange="chooseImage(this)"></label><button type="button" id="original">Restore illustration</button></div><small>JPG, PNG or WebP up to 2 MB. Image metadata stays in the export.</small>'
+ box.querySelector('button').onclick=()=>{box.querySelector('[name=background]').value='';imageState();edit()}
+ d.append(box)
+ }
+ if(title==='WhatsApp destination'){
+ d.lastChild.innerHTML='<label>Country code<select id="country"></select></label><label>WhatsApp number<input type="tel" id="number" placeholder="082 123 4567" maxlength="32"></label><p class="wide" id="destinationPreview" aria-live="polite"></p>'
+ const countries=d.querySelector('#country'),names=new Intl.DisplayNames(['en'],{type:'region'})
+ for(const code of libphonenumber.getCountries().sort((a,b)=>names.of(a).localeCompare(names.of(b))))countries.add(new Option(names.of(code)+' (+'+libphonenumber.getCountryCallingCode(code)+')',code))
+ }
+ $('#fields').append(d)
+ }
+}
+function destination(strict=false){
+ const raw=$('#number').value.trim()
+ const output=$('#destinationPreview')
+ if(!raw){output.textContent='The recipient chooses the WhatsApp chat.';return ''}
+ const n=libphonenumber.parsePhoneNumberFromString(raw,{defaultCountry:$('#country').value,extract:false})
+ if(!n||!n.isPossible()||n.ext){
+ output.textContent='Please check the country code and number.'
+ if(strict)throw Error(output.textContent)
+ return ''
+ }
+ if(raw.startsWith('+')&&n.country)$('#country').value=n.country
+ output.textContent='WhatsApp → '+n.formatInternational()
+ return n.number
+}
+function fill(data){
+ const phone=data.phone?libphonenumber.parsePhoneNumberFromString('+'+data.phone.replace(/^\+/,'')):null
+ $('#country').value=phone?.country||'ZA'
+ $('#number').value=phone?.country?phone.formatNational():data.phone||''
+ destination()
+for(const el of $('#fields').elements)if(el.name)el.value=data[el.name]??'';imageState()}
+function data(){return {...Object.fromEntries(new FormData($('#fields'))),phone:destination(true)}}
+async function preview(){
+ const v=++version,source=await api('export',data())
+ if(v===version)$('iframe').srcdoc=source
+}
+function edit(){
+ destination()
+ dirty=true;$('#saveState').textContent='Unsaved changes'
+ clearTimeout(delay);delay=setTimeout(()=>preview().catch(e=>tell(e.message)),850)
+}
+$('#fields').oninput=edit
+$('#fields').onsubmit=e=>e.preventDefault()
+action('#save',async()=>{
+ const snapshot=data()
+ $('#save').disabled=true
+ try{
+ await api('save',snapshot)
+ if(JSON.stringify(data())===JSON.stringify(snapshot)){dirty=false;$('#saveState').textContent='Published'}
+ tell('Published. Reload the main page to see your changes.')
+ }finally{$('#save').disabled=false}
+})
+action('#exit',async()=>{if(!dirty||confirm('Discard unsaved changes and sign out?')){await api('logout',{});dirty=false;location.reload()}})
+action('#fresh',()=>{
+ if(dirty&&!confirm('Replace the unsaved story?'))return
+ fill({...state.defaults,to:'Your name',from:'My name',origin:'',destination:'',zoneA:'',zoneB:'',intro:'A little piece of my heart, just for you.',phrases:state.defaults.phrases,letter:'Somewhere between our conversations and all the little things that remind me of you, I started falling for you.\n\nI wish I could put this rose in your hands and see your smile. I made every petal for you.',translation:'',question:'{to}, will you go\non a date with me?',reply0:'Yes, {from}! I’d love that ❤️'})
+ edit()
+})
+action('#world',()=>{if(confirm('Replace all rose messages with the multilingual list?')){$('[name=phrases]').value=state.defaults.phrases;edit()}})
+action('#jump',()=>document.querySelector('aside').scrollIntoView({behavior:'smooth'}))
+action('#refresh',preview)
+action('#full',()=>$('iframe').requestFullscreen())
+function download(content,extension,type){
+ const link=document.createElement('a');link.download='For '+data().to.replace(/[\\/:*?"<>|]/g,'')+'.'+extension
+ link.href=URL.createObjectURL(new Blob([content],{type}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+action('#download',async()=>download(await api('export',data()),'html','text/html'))
+action('#backup',()=>download(JSON.stringify(data(),null,2),'json','application/json'))
+$('#upload').onchange=async e=>{
+ try{
+ const file=e.target.files[0];if(!file)return
+ if(file.size>3100000)throw Error('Choose a smaller JSON file.')
+ const next=JSON.parse(await file.text());await api('export',next)
+ if(!dirty||confirm('Replace the unsaved story?')){fill(next);edit()}
+ }catch(err){tell(err.message)}finally{e.target.value=''}
+}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+load().catch(e=>tell(e.message))
+</script>
+</html>
